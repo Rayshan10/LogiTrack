@@ -23,13 +23,24 @@
 
         .sidebar{
             width:260px;
-            min-height:100vh;
+            height:100vh;
+
+            position:fixed;
+            top:0;
+            left:0;
+
             background:linear-gradient(
                 180deg,
                 #0d6efd 0%,
                 #0a58ca 100%
             );
+
             box-shadow:4px 0 15px rgba(0,0,0,.08);
+
+            overflow-y:auto;
+            overflow-x:hidden;
+
+            z-index:1000;
         }
 
         .sidebar .logo{
@@ -74,7 +85,8 @@
         }
 
         .content {
-            width: 100%;
+            width: calc(100% - 260px);
+            margin-left: 260px;
             padding: 20px;
         }
 
@@ -170,6 +182,21 @@
             z-index: 100;
             background: #212529;
             color: white;
+        }
+
+        @media (max-width: 991.98px) {
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .content {
+                width: 100%;
+                margin-left: 0;
+            }
+
         }
     </style>
 </head>
