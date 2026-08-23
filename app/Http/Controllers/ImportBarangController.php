@@ -248,17 +248,17 @@ class ImportBarangController extends Controller
         }
 
         if ($shippingMode == 'First Class') {
-            return 4;
+            return 3;
         }
 
         if ($lamaPengiriman >= 5) {
-            return 4;
+            return 3;
         }
 
         if ($shippingMode == 'Second Class') {
             return 3;
         }
 
-        return 2;
+        return 1;
     }
 }

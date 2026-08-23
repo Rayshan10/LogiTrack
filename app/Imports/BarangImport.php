@@ -55,7 +55,7 @@ class BarangImport implements ToCollection, WithHeadingRow
 
             } elseif ($keterlambatan == 5 && $lama <= 4) {
 
-                $urgensi = 4;
+                $urgensi = 3;
 
             } elseif ($lama <= 2) {
 
@@ -63,7 +63,7 @@ class BarangImport implements ToCollection, WithHeadingRow
 
             } else {
 
-                $urgensi = 2;
+                $urgensi = 1;
 
             }
 

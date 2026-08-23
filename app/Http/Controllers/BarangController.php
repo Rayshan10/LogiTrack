@@ -178,7 +178,7 @@ class BarangController extends Controller
             );
     }
 
-    public function downloadQr($id)
+    public function downloadQr(int $id)
     {
         $barang = Barang::findOrFail($id);
 
@@ -192,7 +192,7 @@ class BarangController extends Controller
             );
     }
 
-    public function printQr($id)
+    public function printQr(int $id)
     {
         $barang = Barang::findOrFail($id);
 
