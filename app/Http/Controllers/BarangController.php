@@ -34,14 +34,17 @@ class BarangController extends Controller
 
     public function create()
     {
-        return view('barang.create');
+        $kategoriOptions = $this->kategoriOptions();
+
+        return view(
+            'barang.create',
+            compact('kategoriOptions')
+        );
     }
 
     public function store(Request $request)
     {
         $request->validate([
-
-            'kode_barang' => 'required|unique:barangs',
 
             'nama_barang' => 'required',
 
@@ -51,9 +54,11 @@ class BarangController extends Controller
 
         ]);
 
+        $kodeBarang = Barang::generateKodeBarang();
+
         $barang = Barang::create([
 
-            'kode_barang' => $request->kode_barang,
+            'kode_barang' => $kodeBarang,
 
             'nama_barang' => $request->nama_barang,
 
@@ -136,9 +141,11 @@ class BarangController extends Controller
 
     public function edit(Barang $barang)
     {
+        $kategoriOptions = $this->kategoriOptions();
+
         return view(
             'barang.edit',
-            compact('barang')
+            compact('barang', 'kategoriOptions')
         );
     }
 
@@ -253,6 +260,62 @@ class BarangController extends Controller
             'success' => true,
             'barang' => $barang
         ]);
+    }
+
+    private function kategoriOptions(): array
+    {
+        return [
+            'Accessories',
+            'As Seen on TV!',
+            'Baby',
+            'Baseball & Softball',
+            'Basketball',
+            'Books',
+            'Boxing & MMA',
+            'CDs',
+            'Cameras',
+            'Camping & Hiking',
+            'Cardio Equipment',
+            "Children's Clothing",
+            'Cleats',
+            'Computers',
+            'Consumer Electronics',
+            'Crafts',
+            'DVDs',
+            'Electronics',
+            'Fishing',
+            'Fitness Accessories',
+            'Garden',
+            "Girls' Apparel",
+            'Golf Apparel',
+            'Golf Bags & Carts',
+            'Golf Balls',
+            'Golf Gloves',
+            'Golf Shoes',
+            'Health and Beauty',
+            'Hockey',
+            'Hunting & Shooting',
+            'Indoor/Outdoor Games',
+            "Kids' Golf Clubs",
+            'Lacrosse',
+            "Men's Clothing",
+            "Men's Footwear",
+            "Men's Golf Clubs",
+            'Music',
+            'Pet Supplies',
+            'Shop By Sport',
+            'Soccer',
+            'Sporting Goods',
+            'Strength Training',
+            'Tennis & Racquet',
+            'Toys',
+            'Trade-In',
+            'Video Games',
+            'Water Sports',
+            "Women's Apparel",
+            "Women's Clothing",
+            "Women's Golf Clubs",
+        ];
     }
 
     private function prosesSAW()

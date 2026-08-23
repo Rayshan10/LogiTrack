@@ -11,10 +11,6 @@ class BarangImport implements ToCollection, WithHeadingRow
 {
     public function collection(Collection $rows)
     {
-        dd($rows->first());
-
-        $no = Barang::count() + 1;
-
         foreach ($rows as $row) {
 
             /*
@@ -79,7 +75,7 @@ class BarangImport implements ToCollection, WithHeadingRow
 
             Barang::create([
 
-                'kode_barang' => 'BRG' . str_pad($no++, 6, '0', STR_PAD_LEFT),
+                'kode_barang' => Barang::generateKodeBarang(),
 
                 'nama_barang' => $row['product_name'],
 

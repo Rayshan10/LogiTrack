@@ -17,9 +17,9 @@
             <div class="mb-3">
                 <label>Kode Barang</label>
                 <input type="text"
-                       name="kode_barang"
+                       class="form-control"
                        value="{{ $barang->kode_barang }}"
-                       class="form-control">
+                       readonly>
             </div>
 
             <div class="mb-3">
@@ -32,10 +32,14 @@
 
             <div class="mb-3">
                 <label>Kategori</label>
-                <input type="text"
-                       name="kategori"
-                       value="{{ $barang->kategori }}"
-                       class="form-control">
+                <select name="kategori" class="form-control" required>
+                    @foreach ($kategoriOptions as $kategori)
+                        <option value="{{ $kategori }}"
+                            {{ $barang->kategori === $kategori ? 'selected' : '' }}>
+                            {{ $kategori }}
+                        </option>
+                    @endforeach
+                </select>
             </div>
 
             <div class="mb-3">

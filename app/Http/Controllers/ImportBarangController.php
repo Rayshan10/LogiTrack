@@ -96,17 +96,6 @@ class ImportBarangController extends Controller
 
             $imported = 0;
 
-            $lastBarang = Barang::orderBy('id', 'desc')->first();
-
-            $nomor = 1;
-
-            if ($lastBarang) {
-
-                $nomor = (int) substr(
-                    $lastBarang->kode_barang,
-                    3
-                ) + 1;
-            }
 
             foreach ($csv as $index => $row) {
 
@@ -168,12 +157,7 @@ class ImportBarangController extends Controller
                     $shipping
                 );
 
-                $kodeBarang = 'BRG' . str_pad(
-                    $nomor,
-                    6,
-                    '0',
-                    STR_PAD_LEFT
-                );
+                $kodeBarang = Barang::generateKodeBarang();
 
                 $barang = Barang::create([
 
@@ -228,8 +212,6 @@ class ImportBarangController extends Controller
                     'keterangan' => 'Barang berhasil diimport dari Dataset Kaggle'
 
                 ]);
-
-                $nomor++;
 
                 $imported++;
             }

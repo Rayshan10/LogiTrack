@@ -15,8 +15,12 @@
             <div class="mb-3">
                 <label>Kode Barang</label>
                 <input type="text"
-                       name="kode_barang"
-                       class="form-control">
+                       class="form-control"
+                       value="Otomatis oleh sistem"
+                       readonly>
+                <small class="text-muted">
+                    Kode barang akan dibuat otomatis saat data disimpan.
+                </small>
             </div>
 
             <div class="mb-3">
@@ -28,9 +32,14 @@
 
             <div class="mb-3">
                 <label>Kategori</label>
-                <input type="text"
-                       name="kategori"
-                       class="form-control">
+                <select name="kategori" class="form-control" required>
+                    <option value="">-- Pilih Kategori --</option>
+                    @foreach ($kategoriOptions as $kategori)
+                        <option value="{{ $kategori }}">
+                            {{ $kategori }}
+                        </option>
+                    @endforeach
+                </select>
             </div>
 
             <div class="mb-3">
